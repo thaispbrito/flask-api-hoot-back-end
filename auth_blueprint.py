@@ -1,4 +1,3 @@
-from flask import Blueprint, jsonify, request
 import os
 import jwt
 import bcrypt
@@ -6,14 +5,9 @@ import psycopg2, psycopg2.extras
 from flask import Blueprint, jsonify, request
 from db_helpers import get_db_connection
 
-
 authentication_blueprint = Blueprint('authentication_blueprint', __name__)
 
-authentication_blueprint = Blueprint('authentication_blueprint', __name__)
-
-# Routes here:
-
-# Sign up route
+# Sign-up route
 @authentication_blueprint.route('/auth/sign-up', methods=['POST'])
 def sign_up():
     try:
@@ -60,7 +54,7 @@ def sign_up():
     except Exception as err:
         return jsonify({"err": str(err)}), 401
     
-#Sign in route
+#Sign-in route
 @authentication_blueprint.route('/auth/sign-in', methods=["POST"])
 def sign_in():
     try:
